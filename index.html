@@ -75,6 +75,11 @@
   .btag.ortho{color:#157a60;background:#e4f3ee}
   figcaption{font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--olive);margin-top:10px}
   figcaption b{color:var(--ink);font-weight:600}
+  /* small floated group diagram */
+  figure.octa{float:right;width:172px;margin:2px 0 10px 24px}
+  figure.octa img{padding:8px}
+  figure.octa figcaption{font-size:11px}
+  @media (max-width:560px){figure.octa{float:none;width:154px;margin:6px auto 14px}}
   blockquote{margin:0;padding:17px 20px;background:#e8f0fd;border-radius:5px;
     font-style:italic;color:#2a2e36;font-size:20px;line-height:1.45}
   .tablewrap{overflow-x:auto;margin:18px 0 6px}
@@ -222,6 +227,10 @@ Score: 1 if Maker&rsquo;s pick == Designer&rsquo;s target, else 0</pre>
 
   <section id="playground">
     <h2><span class="n">&#9658;</span> Interactive playground</h2>
+    <figure class="octa">
+      <img src="figures/chiral_octahedral_group.svg" alt="Orthographic and stereographic projection of the chiral octahedral group's rotation axes: 2-fold, 3-fold, and 4-fold.">
+      <figcaption>Chiral octahedral symmetry (rotation group O). Source: Wikimedia Commons, after T. Ruen (CC0).</figcaption>
+    </figure>
     <p class="lead">This is the geometric variant of the masked-view task. We use the principles of special orthogonal groups to define a vocabulary of rotations, discrete elements in finite subgroups of SO(2) and SO(3) in 2D and 3D space, with 4 and 24 rotations respectively. Given two shapes, the task is to decide whether one is a rotation of the other (&ldquo;same&rdquo;) or its mirror (&ldquo;mirror&rdquo;). We choose the chiral octahedral group because it is defined by its rotations and preserves a grid, which gives us clean coordinates to work with for our grading system.</p>
     <p>We grade with RMSD, a measure of the structural difference between the ground truth figure and the generated one, and we consider whether introducing an oracle the model can see can elicit reasoning by giving it a structural anchor. Change a shape and watch the oracle rungs: a strict rung keeps handedness, so it separates a true rotation from its mirror, while a looser, rotation-invariant rung throws that sign away. We lean into the model&rsquo;s tendency to reward hack, so the rung you optimize against decides whether getting better means recovering the geometry or just satisfying the check.</p>
     <div class="pg-bleed">
