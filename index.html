@@ -97,10 +97,13 @@
   /* interactive playground embed */
   section#playground .pg-bleed{position:relative;left:50%;transform:translateX(-50%);width:min(1060px,96vw);margin-top:6px}
   section#playground iframe{width:100%;height:1100px;border:1.5px solid var(--ink);border-radius:0;background:var(--box)}
-  .pg-tabs{display:flex;gap:8px;margin-bottom:12px;justify-content:center}
+  .pg-tabs{display:flex;gap:8px;margin-bottom:12px;align-items:center}
   .pg-tab{font-family:var(--mono);font-size:13px;padding:6px 14px;border:0;border-radius:6px;background:#e9e6e0;color:#222;cursor:pointer}
   .pg-tab.on{background:var(--accent);color:#fff}
-  .pg-fallback{font-family:var(--mono);font-size:12px;margin-top:10px;text-align:center;color:var(--olive)}
+  .pg-expand{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--olive);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+  .pg-expand:hover{color:var(--accent)}
+  .pg-open{font-family:var(--mono);font-size:12px;color:var(--olive);text-decoration:none;white-space:nowrap}
+  .pg-open:hover{color:var(--accent)}
   /* reading-progress bar */
   .progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:40;transition:width .1s linear}
   /* left sidebar TOC on wide screens; the inline nav.toc is used on narrow screens */
@@ -225,16 +228,20 @@ Score: 1 if Maker&rsquo;s pick == Designer&rsquo;s target, else 0</pre>
       <div class="pg-tabs">
         <button class="pg-tab on" data-src="playground/so2.html">SO(2) &middot; planar, 4 rotations</button>
         <button class="pg-tab" data-src="playground/so3.html">SO(3) &middot; 3D, 24 rotations</button>
+        <button class="pg-expand" type="button" aria-label="expand playground to fullscreen">&#10530; expand</button>
+        <a class="pg-open" href="playground/so2.html" target="_blank" rel="noopener">open in a new tab &rarr;</a>
       </div>
-      <iframe id="pgframe" src="playground/so2.html" title="rotation and reflection playground" loading="lazy"></iframe>
-      <p class="pg-fallback"><a href="playground/so2.html" target="_blank" rel="noopener">open in a new tab &rarr;</a></p>
+      <iframe id="pgframe" src="playground/so2.html" title="rotation and reflection playground" loading="lazy" allowfullscreen></iframe>
     </div>
     <script>
     (function(){var f=document.getElementById('pgframe');
       document.querySelectorAll('.pg-tab').forEach(function(b){b.addEventListener('click',function(){
         document.querySelectorAll('.pg-tab').forEach(function(t){t.classList.remove('on');});
         b.classList.add('on'); f.src=b.dataset.src;
-        document.querySelector('.pg-fallback a').href=b.dataset.src;});});})();
+        document.querySelector('.pg-open').href=b.dataset.src;});});
+      var exp=document.querySelector('.pg-expand');
+      if(exp){if(f.requestFullscreen){exp.addEventListener('click',function(){f.requestFullscreen().catch(function(){});});}else{exp.style.display='none';}}
+    })();
     </script>
   </section>
 
