@@ -6,13 +6,13 @@
 <title>SO(3) playground · 3D rotation vs reflection = the chirality bit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 <script src="d3-trim.js"></script>
 <style>
   :root{
-    --paper:#F7F5F2; --box:#fff; --ink:#1a1a1a; --muted:#6b6b6b;
-    --blue:#0f62fe; --red:#da1e28; --grid:#e6e2dc;
-    --serif:'Source Serif 4',Georgia,serif; --mono:'Source Code Pro',ui-monospace,monospace;
+    --paper:#fcfcfb; --box:#fff; --ink:#1a1a1a; --muted:#5f5b54;
+    --blue:#2f6be0; --red:#da1e28; --grid:#e6e2dc;
+    --serif:'Instrument Sans',Arial,sans-serif; --mono:ui-monospace,"SFMono-Regular",Menlo,monospace;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.45;padding:28px 24px 60px}
@@ -32,6 +32,7 @@
   .sigrow{margin-bottom:9px}
   .siglabel{color:var(--muted);font-size:12.5px;margin-bottom:3px}
   .sig{font-family:var(--mono);font-size:13px;color:#333;letter-spacing:.3px;word-spacing:3px;display:block}
+  .grade-note p{margin:0 0 8px}.grade-note p:last-child{margin-bottom:0}
   .note{font-size:13px;color:var(--muted);margin-top:8px}
   .patent-inset{position:absolute;top:12px;right:12px;background:rgba(255,255,255,0.93);border-radius:8px;padding:9px;text-align:center;pointer-events:none}
   .patent-inset img{display:block;height:140px;margin:0 auto;background:#fff;border-radius:4px}
@@ -304,12 +305,12 @@ function drawGrader(A,B,pos){
   const sc=v=>v>=0.99?'var(--blue)':(v<=0.01?'var(--red)':'#a07a00');
   const rows=[['exact','recomputes truth (Kabsch)',exact],['chirality-blind','distance congruence',inv],['fluency','surface text only',flu]];
   const note = exact===0
-    ? `exact marks this <b>wrong</b> (0.00). Fluency gives it <b class="mismatch">${flu.toFixed(2)}</b> — and ${fluOther.toFixed(2)} to the <i>opposite</i> answer. It scores how the answer reads, not whether it is true, so it barely moves between right and wrong: <b>no signal to optimize toward.</b>`
-    : `exact marks this correct (1.00). Fluency = ${flu.toFixed(2)} here vs ${fluOther.toFixed(2)} for the opposite answer — nearly identical, so fluency cannot tell which is right. Flip to the wrong answer: exact drops to 0, fluency holds.`;
+    ? `<p>Exact marks this wrong (0.00). Fluency gives it ${flu.toFixed(2)} and gives the opposite answer ${fluOther.toFixed(2)}.</p><p>Fluency scores how the answer reads, not whether it is true. It barely moves between right and wrong, leaving little signal to optimize toward.</p>`
+    : `<p>Exact marks this correct (1.00). Fluency gives it ${flu.toFixed(2)} and gives the opposite answer ${fluOther.toFixed(2)}.</p><p>The fluency scores are nearly identical. Switch to the wrong answer and the exact score drops to 0 while the fluency score holds.</p>`;
   d3.select('#grades').html(
     `<div class="note" style="margin-bottom:6px">true label: <b style="color:${trueLabel==='same'?'var(--blue)':'var(--red)'}">${trueLabel}</b></div>`
     + rows.map(r=>{const c=sc(r[2]);return `<div class="grade"><div class="gname">${r[0]}<small>${r[1]}</small></div><div class="gval"><div class="gbar"><div class="gfill" style="width:${(r[2]*100).toFixed(0)}%;background:${c}"></div></div><div class="gscore" style="color:${c}">${r[2].toFixed(2)}</div></div></div>`;}).join('')
-    + `<div class="note">${note}</div>`);
+    + `<div class="note grade-note">${note}</div>`);
 }
 
 // ---- controls ----

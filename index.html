@@ -8,14 +8,14 @@
 <meta name="description" content="Benchmarking structural reasoning for technical design with US design patent figures. Working draft.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap">
 <style>
   :root{
-    --paper:#F7F5F2; --ink:#14110E; --accent:#0f62fe; --accent-d:#0043ce; --blue:#5692E5;
-    --teal:#20A380; --olive:#585E53; --rule:#e4e2db; --gray:#b7b1a7;
+    --paper:#fcfcfb; --ink:#1a1917; --accent:#2f6be0; --accent-d:#1e4fae; --blue:#2f6be0;
+    --teal:#139d9a; --olive:#5f5b54; --rule:#c9c5bd; --gray:#b7b1a7;
     --box:#ffffff; --code:#eef0f3;
-    --serif:'Source Serif 4','Charter','Iowan Old Style',Georgia,serif;
-    --mono:'Source Code Pro',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+    --serif:'Instrument Sans',Arial,sans-serif;
+    --mono:ui-monospace,"SFMono-Regular",Menlo,monospace;
     --col:680px;
   }
   *{box-sizing:border-box}
@@ -26,18 +26,18 @@
   header{padding:78px 0 4px}
   h1{font-size:clamp(30px,5.4vw,44px);line-height:1.1;font-weight:600;letter-spacing:-.012em;
     text-wrap:balance;margin:0 0 18px}
-  .byline{font-family:var(--mono);font-size:13px;color:var(--olive);display:flex;flex-wrap:wrap;
+  .byline{font-family:var(--serif);font-size:13px;color:var(--olive);display:flex;flex-wrap:wrap;
     gap:8px 18px;align-items:baseline;margin:0}
   nav.toc{margin:30px 0 4px;padding:16px 20px;background:var(--box);border-radius:5px}
-  nav.toc .tl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  nav.toc .tl{font-family:var(--serif);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
     color:var(--olive);margin-bottom:11px}
   nav.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-  nav.toc a{font-family:var(--mono);font-size:13px;color:var(--ink);text-decoration:none;display:flex;gap:12px}
+  nav.toc a{font-family:var(--serif);font-size:13px;color:var(--ink);text-decoration:none;display:flex;gap:12px}
   nav.toc a .n{color:var(--accent);min-width:24px}
   nav.toc a:hover{color:var(--accent)}
   section{padding:34px 0 0}
-  h2{font-family:var(--mono);font-size:13px;letter-spacing:.13em;text-transform:uppercase;
-    color:var(--olive);font-weight:600;margin:0 0 24px;display:flex;gap:13px;align-items:baseline;
+  h2{font-family:var(--serif);font-size:23px;letter-spacing:-.01em;
+    color:var(--ink);font-weight:600;margin:0 0 14px;display:flex;gap:13px;align-items:baseline;
     scroll-margin-top:20px}
   h2 .n{color:var(--accent)}
   h3{font-size:20px;font-weight:600;letter-spacing:-.005em;margin:32px 0 12px;text-wrap:balance}
@@ -47,7 +47,7 @@
   ol.tasks > li{counter-increment:t;padding-left:46px;position:relative}
   ol.tasks > li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
     font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.04em;
-    border-radius:4px;padding:3px 8px;background:#e7eefc}
+    border-radius:4px;padding:3px 8px;background:#f1f1ef}
   ol.tasks .name{font-weight:600}
   pre{font-family:var(--mono);font-size:13px;line-height:1.6;background:var(--code);
     border-radius:5px;padding:15px 17px;margin:14px 0 0;overflow-x:auto;color:#2b2620;
@@ -55,7 +55,7 @@
   pre .c{color:var(--gray)}
   figure{margin:26px 0 6px}
   figure img,figure svg.chart,figure svg.grammar{display:block;width:100%;height:auto;
-    background:var(--box);border:1.5px solid var(--ink);border-radius:0;padding:12px}
+    background:var(--box);border:1px solid var(--rule);border-radius:3px;padding:12px}
   svg.chart text,svg.grammar text{font-family:var(--mono)}
   .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:11px;
     font-family:var(--mono);font-size:12px;color:#33302a}
@@ -80,7 +80,7 @@
   figure.octa img{padding:8px}
   figure.octa figcaption{font-size:11px}
   @media (max-width:560px){figure.octa{float:none;width:154px;margin:6px auto 14px}}
-  blockquote{margin:0;padding:17px 20px;background:#e8f0fd;border-radius:5px;
+  blockquote{margin:0;padding:17px 20px;background:#f1f1ef;border-radius:5px;
     font-style:italic;color:#2a2e36;font-size:20px;line-height:1.45}
   .tablewrap{overflow-x:auto;margin:18px 0 6px}
   table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
@@ -101,7 +101,7 @@
   @media (max-width:560px){ body{font-size:17px} header{padding-top:52px} .wrap{padding:0 22px} }
   /* interactive playground embed */
   section#playground .pg-bleed{position:relative;left:50%;transform:translateX(-50%);width:min(1060px,96vw);margin-top:6px}
-  section#playground iframe{width:100%;height:1100px;border:1.5px solid var(--ink);border-radius:0;background:var(--box)}
+  section#playground iframe{width:100%;height:1100px;border:1px solid var(--rule);border-radius:3px;background:var(--box)}
   .pg-tabs{display:flex;gap:8px;margin-bottom:12px;align-items:center}
   .pg-tab{font-family:var(--mono);font-size:13px;padding:6px 14px;border:0;border-radius:6px;background:#e9e6e0;color:#222;cursor:pointer}
   .pg-tab.on{background:var(--accent);color:#fff}
@@ -114,9 +114,9 @@
   @media (min-width:1180px){
     nav.toc{display:none}
     .rail{display:block;position:fixed;left:34px;top:96px;width:190px;z-index:30}
-    .rail .tl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);margin:0 0 13px}
+    .rail .tl{font-family:var(--serif);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);margin:0 0 13px}
     .rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-    .rail a{font-family:var(--mono);font-size:12px;line-height:1.35;color:var(--olive);text-decoration:none;display:flex;gap:9px}
+    .rail a{font-family:var(--serif);font-size:12px;line-height:1.35;color:var(--olive);text-decoration:none;display:flex;gap:9px}
     .rail a .n{color:var(--gray);min-width:20px}
     .rail a:hover{color:var(--ink)}
     .rail a.on{color:var(--ink)}
@@ -233,8 +233,8 @@ Score: 1 if Maker&rsquo;s pick == Designer&rsquo;s target, else 0</pre>
     <p>We grade with RMSD, a measure of the structural difference between the ground truth figure and the generated one, and we consider whether introducing an oracle the model can see can elicit reasoning by giving it a structural anchor. Change a shape and watch the oracle rungs: a strict rung keeps handedness, so it separates a true rotation from its mirror, while a looser, rotation-invariant rung throws that sign away. We lean into the model&rsquo;s tendency to reward hack, so the rung you optimize against decides whether getting better means recovering the geometry or just satisfying the check.</p>
     <div class="pg-bleed">
       <div class="pg-tabs">
-        <button class="pg-tab on" data-src="playground/so2.html">SO(2) &middot; planar, 4 rotations</button>
-        <button class="pg-tab" data-src="playground/so3.html">SO(3) &middot; 3D, 24 rotations</button>
+        <button class="pg-tab on" data-src="playground/so2.html">SO(2) [planar, 4 rotations]</button>
+        <button class="pg-tab" data-src="playground/so3.html">SO(3) [3D, 24 rotations]</button>
         <button class="pg-expand" type="button" aria-label="expand playground to fullscreen">&#10530; expand</button>
       </div>
       <iframe id="pgframe" src="playground/so2.html" title="rotation and reflection playground" loading="lazy" allowfullscreen></iframe>
@@ -331,7 +331,7 @@ Score: 1 if Maker&rsquo;s pick == Designer&rsquo;s target, else 0</pre>
         <tr><td>Different object, different viewpoint</td><td class="num">0.770</td><td class="num">0.000</td></tr>
       </tbody>
     </table></div>
-    <figcaption style="font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--olive)">Mean pairwise cosine similarity in CLIP ViT-L/14 across four conditions. Different-object conditions (C, D) each use n=5,000 sampled pairs per year; same-object conditions (A, B) use all available within-patent pairs (n &le; 15/year). Object identity explains an effect (+0.090) 15&times; larger than shared viewpoint (+0.006).</figcaption>
+    <figcaption>Mean CLIP similarity between patent figures.</figcaption>
 
     <h3>Comparing representations</h3>
     <p>We also explore a notion of &lsquo;format tax.&rsquo; In this work, the DSL also served as a normalizer for the sake of scoring. However, we look at the costs of representation and how lossy it was. Across models we see that different ones are more capable than others at adhering to new languages and learning abstractions. Given the language to describe figures as an input, we see that it costs every model 26&ndash;30 points for accuracy.</p>
@@ -392,7 +392,7 @@ Score: 1 if Maker&rsquo;s pick == Designer&rsquo;s target, else 0</pre>
       <circle cx="572.0" cy="239.1" r="3.5" fill="#585E53" stroke="#fff" stroke-width="1"/>
       <circle cx="700.0" cy="249.2" r="3.5" fill="#585E53" stroke="#fff" stroke-width="1"/>
     </svg>
-    <div class="legend"><span><i style="background:#14110E"></i>Opus 4.5</span><span><i style="background:#8a3ffc"></i>GPT-4o</span><span><i style="background:#5692E5"></i>Gemini 2.5 Pro</span><span><i style="background:#20A380"></i>Kimi K2</span><span><i style="background:#585E53"></i>Llama 3.3 70B</span></div>
+    <div class="legend"><span><i style="background:#1a1917"></i>Opus 4.5</span><span><i style="background:#8a3ffc"></i>GPT-4o</span><span><i style="background:#5692E5"></i>Gemini 2.5 Pro</span><span><i style="background:#20A380"></i>Kimi K2</span><span><i style="background:#5f5b54"></i>Llama 3.3 70B</span></div>
       <figcaption><b>Fig. 5.</b> Accuracy by representation across models on the masked-view task. Natural prose leads to the best performance for the models.</figcaption>
     </figure>
 
@@ -437,7 +437,6 @@ Score: 1 if Maker&rsquo;s pick == Designer&rsquo;s target, else 0</pre>
     </ol>
   </section>
 
-  <footer>Hamidah Oderinwale</footer>
 </div>
 <script>
 (function(){var p=document.getElementById('progress');
