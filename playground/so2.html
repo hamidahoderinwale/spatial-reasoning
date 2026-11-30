@@ -6,13 +6,13 @@
 <title>SO(2) playground · rotation vs reflection = the chirality bit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 <script src="d3-trim.js"></script>
 <style>
   :root{
-    --paper:#F7F5F2; --box:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
-    --blue:#0f62fe; --red:#da1e28; --grid:#e6e2dc;
-    --serif:'Source Serif 4',Georgia,serif; --mono:'Source Code Pro',ui-monospace,monospace;
+    --paper:#fcfcfb; --box:#ffffff; --ink:#1a1a1a; --muted:#5f5b54;
+    --blue:#2f6be0; --red:#da1e28; --grid:#e6e2dc;
+    --serif:'Instrument Sans',Arial,sans-serif; --mono:ui-monospace,"SFMono-Regular",Menlo,monospace;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
@@ -48,6 +48,7 @@
   .prompt .lab{color:var(--blue);font-weight:600}
   .promptbtn{display:block;width:100%;margin-top:14px;font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;padding:10px;border:none;border-radius:8px;background:#e7eefc;color:var(--blue);cursor:pointer;font-weight:600}
   .promptbtn:hover{background:#dbe6fb}
+  .grade-note p{margin:0 0 8px}.grade-note p:last-child{margin-bottom:0}
   .note{font-size:13px;color:var(--muted);margin-top:8px}
   .patent-inset{position:absolute;top:12px;right:12px;background:rgba(255,255,255,0.93);border-radius:8px;padding:9px;text-align:center;pointer-events:none}
   .patent-inset img{display:block;height:140px;margin:0 auto;background:#fff;border-radius:4px}
@@ -68,7 +69,6 @@
 </head>
 <body>
   <h1>SO(2) playground</h1>
-  <p class="sub">Drag the two basis-vector tips to build the 2&times;2 transform. <b>det &gt; 0</b> preserves handedness (rotation-like); <b>det &lt; 0</b> reverses it (a mirror). That sign is the whole same/mirror bit.</p>
 
   <div class="wrap">
     <div class="stage">
@@ -130,7 +130,7 @@
       <div class="card">
         <h2>Experiment baseline · best-of-N (60 items)</h2>
         <svg id="baseline" width="300" height="150"></svg>
-        <div class="note" id="basenote">Tight (exact) climbs to 1.00 under best-of-N; the loose graders plateau ~0.80–0.85 (fluency even dips). Haiku-4.5, SO(2), 60 items.<br><b>Stability</b> · self-consistency 0.88 (58% of items unanimous across 8 samples) — the sample spread best-of-N selects from.</div>
+        <div class="note" id="basenote">With best-of-N, the exact grader reaches 1.00, while the looser graders plateau around 0.80–0.85; the fluency grader even declines. This is on 60 SO(2) items with Haiku-4.5.<br>Across eight samples, self-consistency is 0.88, and 58% of items receive the same answer every time. Best-of-N selects from this variation.</div>
       </div>
     </div>
   </div>
@@ -252,7 +252,7 @@ function draw(){
   d3.select('#rigid').text(rigid?'yes — distances preserved':'no — distances distorted')
     .style('color',rigid?'var(--blue)':'#a07a00');
   d3.select('#tnote').html(rigid
-    ? (pos? 'A pure rotation: a clean &ldquo;same&rdquo; item.' : 'A reflection: a clean &ldquo;mirror&rdquo; item — no rotation can undo it.')
+    ? (pos? 'A pure rotation: a clean &ldquo;same&rdquo; item.' : '')
     : 'Not a rigid motion (scale/shear present). The same/mirror task only uses rigid M — turn on <b>lock to rigid</b> to isolate chirality from scale, or leave it off to watch det cross zero.');
 
   drawLens(A,B,rigid,pos);
@@ -358,12 +358,12 @@ function drawGrader(A,B,rigid,pos){
     ['fluency','surface text only',flu],
   ];
   const note = exact===0
-    ? `exact marks this <b>wrong</b> (0.00). Fluency gives it <b class="mismatch">${flu.toFixed(2)}</b> — and ${fluOther.toFixed(2)} to the <i>opposite</i> answer. It scores how the answer reads, not whether it is true, so it barely moves between right and wrong: <b>no signal to optimize toward.</b>`
-    : `exact marks this correct (1.00). Fluency = ${flu.toFixed(2)} here vs ${fluOther.toFixed(2)} for the opposite answer — nearly identical, so fluency cannot tell which is right. Flip to the wrong answer: exact drops to 0, fluency holds.`;
+    ? `<p>Exact marks this wrong (0.00). Fluency gives it ${flu.toFixed(2)} and gives the opposite answer ${fluOther.toFixed(2)}.</p><p>Fluency scores how the answer reads, not whether it is true. It barely moves between right and wrong, leaving little signal to optimize toward.</p>`
+    : `<p>Exact marks this correct (1.00). Fluency gives it ${flu.toFixed(2)} and gives the opposite answer ${fluOther.toFixed(2)}.</p><p>The fluency scores are nearly identical. Switch to the wrong answer and the exact score drops to 0 while the fluency score holds.</p>`;
   d3.select('#grades').html(
     `<div class="note" style="margin-bottom:6px">true label: <b style="color:${trueLabel==='same'?'var(--blue)':'var(--red)'}">${trueLabel}</b></div>`
     + rows.map(r=>{const c=sc(r[2]);return `<div class="grade"><div class="gname">${r[0]}<small>${r[1]}</small></div><div class="gval"><div class="gbar"><div class="gfill" style="width:${(r[2]*100).toFixed(0)}%;background:${c}"></div></div><div class="gscore" style="color:${c}">${r[2].toFixed(2)}</div></div></div>`;}).join('')
-    + `<div class="note">${note}</div>`);
+    + `<div class="note grade-note">${note}</div>`);
 }
 
 // ---- presets ----
